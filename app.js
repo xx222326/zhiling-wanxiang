@@ -1035,7 +1035,7 @@ function initSourceStudio() {
     { id: 'L04', name: 'Blender 3D 渲染与爆炸图', tag: '3D' },
     { id: 'L03', name: 'AI 纹样演化与工艺卡片', tag: 'CARDS' },
     { id: 'L02', name: 'Hero 桌面光影主视觉', tag: 'HERO' },
-    { id: 'L01', name: '宣纸底纹与深墨导航背景', tag: 'BG' },
+    { id: 'L01', name: '浅灰泥底墙与深墨暗房背景', tag: 'BG' },
   ];
   const state = Object.fromEntries(psLayers.map((l) => [l.id, true]));
   const listEl = document.getElementById('ps-layer-list');
@@ -1095,7 +1095,7 @@ function initSourceStudio() {
   });
   document.getElementById('ps-only-text').addEventListener('click', () => {
     psLayers.forEach((l) => (state[l.id] = l.id === 'L06'));
-    setPsDarkBg(true);
+    setPsDarkBg(false);
     syncPs();
   });
   if (psToggleBg) {
