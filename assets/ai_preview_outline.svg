@@ -15,8 +15,8 @@
     <polygon points="246,272 290,268 290,452 246,448" fill="none" stroke="#94E2FF" stroke-width="1.05"/>
     <polygon points="316,257 388,250 388,470 316,463" fill="none" stroke="#67C8FF" stroke-width="1.88"/>
     <polygon points="330,279 374,268 374,452 330,441" fill="none" stroke="#94E2FF" stroke-width="1.05"/>
-    <rect x="430" y="290" width="144" height="144" rx="18" fill="none" stroke="#94E2FF" stroke-width="1.95"/>
-    <rect x="444" y="304" width="116" height="116" rx="10" fill="none" stroke="#94E2FF" stroke-width="1.50"/>
+    <rect x="430" y="290" width="144" height="144" rx="12" fill="none" stroke="#94E2FF" stroke-width="1.80"/>
+    <rect x="444" y="304" width="116" height="116" rx="8" fill="none" stroke="#94E2FF" stroke-width="1.50"/>
     <text x="502.0" y="356" font-family="'Songti SC', 'STZhongsong', 'Noto Serif SC', 'SimSun', serif" font-size="48" fill="#CBE9FF" text-anchor="middle">智</text>
     <text x="502.0" y="408" font-family="'Songti SC', 'STZhongsong', 'Noto Serif SC', 'SimSun', serif" font-size="48" fill="#CBE9FF" text-anchor="middle">棂</text>
     <text x="148" y="556" font-family="'Songti SC', 'STZhongsong', 'Noto Serif SC', 'SimSun', serif" font-size="42" fill="#CBE9FF">智棂·万象</text>
@@ -431,24 +431,24 @@
   <g id="Module_04_UI_Spec">
     <rect x="72" y="946" width="560" height="264" rx="10" fill="#121D2B" stroke="#36506B" stroke-width="1.20"/>
     <text x="104" y="990" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="20" fill="#94E2FF">04  网页广告色彩规范与组件矢量</text>
-    <rect x="104" y="1020" width="82" height="58" rx="8" fill="none" stroke="#67C8FF" stroke-width="1.35"/>
-    <text x="145" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">宣纸</text>
-    <text x="145" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#F7F3EB</text>
-    <rect x="206" y="1020" width="82" height="58" rx="8" fill="none" stroke="#67C8FF" stroke-width="1.35"/>
-    <text x="247" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">深墨</text>
-    <text x="247" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#221F1B</text>
-    <rect x="308" y="1020" width="82" height="58" rx="8" fill="none" stroke="#67C8FF" stroke-width="1.35"/>
-    <text x="349" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">朱砂</text>
-    <text x="349" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#9E3B2B</text>
-    <rect x="410" y="1020" width="82" height="58" rx="8" fill="none" stroke="#67C8FF" stroke-width="1.35"/>
-    <text x="451" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">黛蓝</text>
-    <text x="451" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#243B4A</text>
-    <rect x="512" y="1020" width="82" height="58" rx="8" fill="none" stroke="#67C8FF" stroke-width="1.35"/>
-    <text x="553" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">淡金</text>
-    <text x="553" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#CBB898</text>
-    <rect x="104" y="1144" width="236" height="44" rx="22" fill="none" stroke="#94E2FF" stroke-width="1.35"/>
+    <rect x="104" y="1020" width="82" height="58" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.05"/>
+    <text x="145" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">浅灰泥</text>
+    <text x="145" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#E9EBE6</text>
+    <rect x="206" y="1020" width="82" height="58" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.05"/>
+    <text x="247" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">深墨暗房</text>
+    <text x="247" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#151B1E</text>
+    <rect x="308" y="1020" width="82" height="58" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.05"/>
+    <text x="349" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">深青</text>
+    <text x="349" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#23494E</text>
+    <rect x="410" y="1020" width="82" height="58" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.05"/>
+    <text x="451" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">琥珀金</text>
+    <text x="451" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#D49547</text>
+    <rect x="512" y="1020" width="82" height="58" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.05"/>
+    <text x="553" y="1102" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" fill="#CBE9FF" text-anchor="middle">朱砂</text>
+    <text x="553" y="1120" font-family="Consolas, monospace" font-size="12" fill="#79A7C9" text-anchor="middle">#9E3B2B</text>
+    <rect x="104" y="1144" width="236" height="44" rx="4" fill="none" stroke="#94E2FF" stroke-width="1.20"/>
     <text x="222" y="1172" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" fill="#CBE9FF" text-anchor="middle">进入 3D 榫卯实验室</text>
-    <rect x="364" y="1144" width="236" height="44" rx="22" fill="none" stroke="#67C8FF" stroke-width="1.50"/>
-    <text x="482" y="1172" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" fill="#CBE9FF" text-anchor="middle">查看 PS / AI / CAD 源码</text>
+    <rect x="364" y="1144" width="236" height="44" rx="4" fill="none" stroke="#67C8FF" stroke-width="1.20"/>
+    <text x="482" y="1172" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="16" fill="#CBE9FF" text-anchor="middle">检视工程源文件</text>
   </g>
 </svg>
