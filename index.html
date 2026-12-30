@@ -479,7 +479,7 @@
         var banner = document.createElement('div');
         banner.className = 'file-protocol-banner';
         banner.setAttribute('role', 'alert');
-        banner.innerHTML = '当前以本地文件协议 (<code>file://</code>) 打开，浏览器会拦截 3D 模型与分层 CAD 脚本。请访问线上页面，或在当前目录运行 <code>python -m http.server</code> 后打开 <code>http://localhost:8000</code>。';
+        banner.innerHTML = '当前以本地文件协议 (<code>file://</code>) 打开，浏览器会拦截 3D 模型与分层 CAD 预览。请访问线上页面，或通过本地静态服务器打开后浏览。';
         document.body.insertBefore(banner, document.body.firstChild);
 
         var overlay = document.getElementById('loading-overlay');
