@@ -80,13 +80,16 @@
 
         <div class="viewer-shell">
           <div class="canvas-wrap" id="three-container">
-            <span class="stage-hint" aria-hidden="true">拖拽旋转 / 滚轮缩放 / 点击下方部件聚焦</span>
+            <span class="stage-hint" aria-hidden="true">拖拽旋转 / 滚轮缩放 / 点击部件卡片聚焦</span>
             <button class="touch-guard" id="touch-guard" type="button" aria-label="轻触开启 3D 触控旋转">
               <span>轻触开启 3D 旋转</span>
             </button>
             <button class="touch-exit hidden" id="touch-exit" type="button">完成旋转</button>
             <div class="loading-overlay" id="loading-overlay">
-              <div class="spinner" aria-hidden="true"></div>
+              <svg class="lattice-loader" viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true">
+                <rect class="lattice-frame" x="6" y="6" width="52" height="52" rx="2" stroke="currentColor" stroke-width="1.6" />
+                <path class="lattice-crack" d="M6 26 L22 20 L30 34 L46 28 L58 38 M22 20 L26 6 M30 34 L20 58 M46 28 L50 6 M46 28 L38 58" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
               <p id="loading-text">正在等待进入视口加载 3D 模型…</p>
               <button class="retry-btn hidden" id="btn-show-preview" type="button">弱网先看高清渲染图</button>
             </div>
@@ -97,51 +100,61 @@
             </div>
           </div>
 
-          <div class="control-bar" role="toolbar" aria-label="3D 模型控制">
-            <button class="ctrl-btn" id="btn-explode" type="button" aria-pressed="false">
-              <span class="dot" aria-hidden="true"></span>榫卯爆炸拆解
-            </button>
-            <button class="ctrl-btn" id="btn-slide" type="button" aria-pressed="false">
-              <span class="dot" aria-hidden="true"></span>屏芯抽拉演示
-            </button>
-            <button class="ctrl-btn active" id="btn-glow" type="button" aria-pressed="true">
-              <span class="dot" aria-hidden="true"></span>2700K 暖光：开
-            </button>
-            <button class="ctrl-btn ctrl-btn-reset" id="btn-reset" type="button">
-              重置视角
-            </button>
-          </div>
-
-          <div class="season-bar" role="group" aria-label="四季节气屏芯切换">
-            <span class="season-label">节气换芯</span>
-            <div class="season-btns">
-              <button class="season-btn active" data-season="default" type="button" aria-pressed="true">三阶原版</button>
-              <button class="season-btn" data-season="spring" type="button" aria-pressed="false">春·雨水</button>
-              <button class="season-btn" data-season="summer" type="button" aria-pressed="false">夏·芒种</button>
-              <button class="season-btn" data-season="autumn" type="button" aria-pressed="false">秋·白露</button>
-              <button class="season-btn" data-season="winter" type="button" aria-pressed="false">冬·大寒</button>
+          <aside class="viewer-sidebar" aria-label="3D 交互控制面板">
+            <div class="viewer-panel-group">
+              <div class="panel-group-head">结构与光影</div>
+              <div class="control-bar" role="toolbar" aria-label="3D 模型控制">
+                <button class="ctrl-btn" id="btn-explode" type="button" aria-pressed="false">
+                  <span class="dot" aria-hidden="true"></span>榫卯爆炸拆解
+                </button>
+                <button class="ctrl-btn" id="btn-slide" type="button" aria-pressed="false">
+                  <span class="dot" aria-hidden="true"></span>屏芯抽拉演示
+                </button>
+                <button class="ctrl-btn active" id="btn-glow" type="button" aria-pressed="true">
+                  <span class="dot" aria-hidden="true"></span>2700K 暖光：开
+                </button>
+                <button class="ctrl-btn ctrl-btn-reset" id="btn-reset" type="button">
+                  重置视角
+                </button>
+              </div>
             </div>
-            <span class="season-status" id="season-status" aria-live="polite">当前：工艺三阶原版</span>
-          </div>
 
-          <div class="lab-specs" role="group" aria-label="部件视角聚焦">
-            <button class="spec-cell" type="button" data-focus="left" aria-pressed="false">
-              <strong>左屏 苍山</strong>
-              <span>宋明青绿山水画意贴图</span>
-            </button>
-            <button class="spec-cell" type="button" data-focus="center" aria-pressed="false">
-              <strong>中屏 云起</strong>
-              <span>Voronoi 参数化线框过渡</span>
-            </button>
-            <button class="spec-cell" type="button" data-focus="right" aria-pressed="false">
-              <strong>右屏 冰裂</strong>
-              <span>激光微雕透光屏芯效果</span>
-            </button>
-            <button class="spec-cell" type="button" data-focus="joint" aria-pressed="false">
-              <strong>转角 格角榫</strong>
-              <span>45° 对角榉木明键销咬合</span>
-            </button>
-          </div>
+            <div class="viewer-panel-group">
+              <div class="season-bar" role="group" aria-label="四季节气屏芯切换">
+                <span class="season-label">节气换芯</span>
+                <div class="season-btns">
+                  <button class="season-btn active" data-season="default" type="button" aria-pressed="true">三阶原版</button>
+                  <button class="season-btn" data-season="spring" type="button" aria-pressed="false">春·雨水</button>
+                  <button class="season-btn" data-season="summer" type="button" aria-pressed="false">夏·芒种</button>
+                  <button class="season-btn" data-season="autumn" type="button" aria-pressed="false">秋·白露</button>
+                  <button class="season-btn" data-season="winter" type="button" aria-pressed="false">冬·大寒</button>
+                </div>
+                <span class="season-status" id="season-status" aria-live="polite">当前：工艺三阶原版</span>
+              </div>
+            </div>
+
+            <div class="viewer-panel-group viewer-panel-specs">
+              <div class="panel-group-head">部件视角聚焦</div>
+              <div class="lab-specs" role="group" aria-label="部件视角聚焦">
+                <button class="spec-cell" type="button" data-focus="left" aria-pressed="false">
+                  <strong>左屏 苍山</strong>
+                  <span>宋明青绿山水画意贴图</span>
+                </button>
+                <button class="spec-cell" type="button" data-focus="center" aria-pressed="false">
+                  <strong>中屏 云起</strong>
+                  <span>Voronoi 参数化线框过渡</span>
+                </button>
+                <button class="spec-cell" type="button" data-focus="right" aria-pressed="false">
+                  <strong>右屏 冰裂</strong>
+                  <span>激光微雕透光屏芯效果</span>
+                </button>
+                <button class="spec-cell" type="button" data-focus="joint" aria-pressed="false">
+                  <strong>转角 格角榫</strong>
+                  <span>45° 对角榉木明键销咬合</span>
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -174,26 +187,41 @@
 
           <div class="process-col">
             <ol class="process-list">
-              <li class="process-item">
-                <span class="process-num">01</span>
-                <div class="process-body">
-                  <h3>传统母题采样</h3>
-                  <p>选取宋明青绿山水的峰峦层叠、祥云曲线与古典冰裂窗棂比例作为基础视觉素材。</p>
-                </div>
+              <li class="process-item active">
+                <button class="process-btn" type="button" data-pair="art-ai" data-split="72" aria-pressed="true">
+                  <span class="process-num">01</span>
+                  <span class="process-body">
+                    <span class="process-title-row">
+                      <strong>传统母题采样</strong>
+                      <span class="process-cue" aria-hidden="true">当前对比</span>
+                    </span>
+                    <span class="process-desc">选取宋明青绿山水的峰峦层叠、祥云曲线与古典冰裂窗棂比例作为基础视觉素材。</span>
+                  </span>
+                </button>
               </li>
               <li class="process-item">
-                <span class="process-num">02</span>
-                <div class="process-body">
-                  <h3>AI 算法拓扑重构</h3>
-                  <p>利用 Voronoi 网格与参数化线条提取连续筋骨，兼顾画面韵律与薄木片激光镂空后的结构强度。</p>
-                </div>
+                <button class="process-btn" type="button" data-pair="ai-laser" data-split="68" aria-pressed="false">
+                  <span class="process-num">02</span>
+                  <span class="process-body">
+                    <span class="process-title-row">
+                      <strong>AI 算法拓扑重构</strong>
+                      <span class="process-cue" aria-hidden="true">点击对比</span>
+                    </span>
+                    <span class="process-desc">利用 Voronoi 网格与参数化线条提取连续筋骨，兼顾画面韵律与薄木片激光镂空后的结构强度。</span>
+                  </span>
+                </button>
               </li>
               <li class="process-item">
-                <span class="process-num">03</span>
-                <div class="process-body">
-                  <h3>闭合路径落地制作</h3>
-                  <p>在 Illustrator 导出闭合矢量路径，覆合榉木薄片与手工宣纸，适配顶部 6 mm 滑槽插拔更换。</p>
-                </div>
+                <button class="process-btn" type="button" data-pair="art-laser" data-split="28" aria-pressed="false">
+                  <span class="process-num">03</span>
+                  <span class="process-body">
+                    <span class="process-title-row">
+                      <strong>闭合路径落地制作</strong>
+                      <span class="process-cue" aria-hidden="true">点击对比</span>
+                    </span>
+                    <span class="process-desc">在 Illustrator 导出闭合矢量路径，覆合榉木薄片与手工宣纸，适配顶部 6 mm 滑槽插拔更换。</span>
+                  </span>
+                </button>
               </li>
             </ol>
 
@@ -217,6 +245,37 @@
         </div>
       </div>
     </section>
+
+    <!-- Craft Atmospheric Interlude -->
+    <section class="craft-interlude" aria-label="明式榫卯与透光工艺特写">
+      <div class="craft-interlude-media">
+        <img src="./assets/craft_macro_joint.jpg" alt="45° 格角榫、欧洲榉木明键销与 2700K 透光冰裂屏芯微距特写" width="1920" height="760" loading="lazy" decoding="async" />
+        <div class="craft-interlude-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="craft-interlude-inner">
+        <div class="craft-interlude-copy">
+          <p class="craft-kicker">木作与光影细节</p>
+          <h2>四十五度格角咬合<br />以一束暖光贯通窗棂</h2>
+          <p class="craft-desc">北美黑胡桃外框在转角处斜切 45° 对接，嵌入欧洲榉木明键销锁紧，免钉免胶；2700K 柔和背光穿过激光微雕薄木与宣纸夹层，将算法冰裂纹转译为可触摸的桌面器物光晕。</p>
+          <div class="craft-meta">
+            <span>45° 格角榫</span>
+            <span>4 mm 榉木明键</span>
+            <span>6 mm 顶插滑槽</span>
+            <button class="craft-zoom-btn thumb-trigger" type="button" data-lightbox-src="./assets/craft_macro_joint.jpg" data-lightbox-caption="45° 格角榫、欧洲榉木明键销与 2700K 透光屏芯暗房微距">放大检视细节</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Ice-Crack Geometric Divider -->
+    <div class="lattice-divider" aria-hidden="true">
+      <span class="lattice-rule"></span>
+      <svg class="lattice-motif" viewBox="0 0 180 24" width="180" height="24" fill="none">
+        <path d="M2 12 L28 12 L42 4 L64 14 L82 6 L102 18 L122 8 L142 15 L154 12 L178 12" stroke="currentColor" stroke-width="1"/>
+        <path d="M42 4 L52 20 L64 14 M82 6 L90 20 L102 18 M122 8 L114 21 L102 18 M64 14 L74 21 L90 20" stroke="currentColor" stroke-width="0.85" opacity="0.72"/>
+      </svg>
+      <span class="lattice-rule"></span>
+    </div>
 
     <!-- Section 3: PS / AI / CAD Interactive Source Inspector -->
     <section id="source-studio" class="band-paper">
@@ -327,13 +386,6 @@
               <span class="thumb-badge" aria-hidden="true">放大</span>
             </button>
             <figcaption>概念手绘草图</figcaption>
-          </figure>
-          <figure>
-            <button class="thumb-trigger" type="button" data-lightbox-src="./assets/render_detail_joint.jpg" data-lightbox-caption="45° 格角榫与欧洲榉木明键销微距特写" aria-label="放大查看格角榫微距特写">
-              <img src="./assets/render_detail_joint.jpg" alt="45° 格角榫微距渲染" loading="lazy" decoding="async" />
-              <span class="thumb-badge" aria-hidden="true">放大</span>
-            </button>
-            <figcaption>45° 格角榫微距</figcaption>
           </figure>
           <figure>
             <button class="thumb-trigger" type="button" data-lightbox-src="./assets/board_web_ad_preview.jpg" data-lightbox-caption="网页广告成品长图（已同步新版 Hero 图层）" aria-label="放大查看网页广告成品长图">

@@ -161,7 +161,7 @@ function initThreeLab() {
   const DEFAULT_TGT = new THREE.Vector3(0, 0.125, 0);
   function getDefaultCam() {
     const aspect = container.clientWidth / Math.max(container.clientHeight, 1);
-    const scale = aspect < 1.25 ? Math.min(1.5, 1.28 / Math.max(aspect, 0.7)) : 1;
+    const scale = aspect < 1.65 ? Math.min(1.58, 1.62 / Math.max(aspect, 0.72)) : 1;
     return new THREE.Vector3(0.23 * scale, 0.21 * scale, 0.60 * scale);
   }
   camera.position.copy(getDefaultCam());
@@ -854,6 +854,10 @@ function initThreeLab() {
     requestRender();
   }
   window.addEventListener('resize', onResize);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => onResize());
+    ro.observe(container);
+  }
 }
 
 /* =========================================================
@@ -889,32 +893,103 @@ function initCompareSlider() {
   const imgBase = document.getElementById('cmp-base');
   const lblL = document.getElementById('cmp-label-l');
   const lblR = document.getElementById('cmp-label-r');
+  const stageTabs = Array.from(document.querySelectorAll('.stage-tab[data-pair]'));
+  const processBtns = Array.from(document.querySelectorAll('.process-btn[data-pair]'));
+
+  let currentSplit = Number(range.value) || 50;
+  let splitAnimId = null;
+
+  function cancelSplitAnim() {
+    if (splitAnimId !== null) {
+      cancelAnimationFrame(splitAnimId);
+      splitAnimId = null;
+    }
+  }
 
   function setPct(v) {
+    currentSplit = v;
     overlay.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
     handle.style.left = `${v}%`;
   }
-  range.addEventListener('input', () => setPct(Number(range.value)));
+
+  function animateSplitTo(target) {
+    cancelSplitAnim();
+    if (REDUCED_MOTION || Math.abs(target - currentSplit) < 0.5) {
+      range.value = String(target);
+      setPct(target);
+      return;
+    }
+    const start = currentSplit;
+    const startTime = performance.now();
+    const duration = 260;
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = start + (target - start) * eased;
+      range.value = String(Math.round(val));
+      setPct(val);
+      if (t < 1) {
+        splitAnimId = requestAnimationFrame(step);
+      } else {
+        splitAnimId = null;
+        range.value = String(target);
+        setPct(target);
+      }
+    }
+    splitAnimId = requestAnimationFrame(step);
+  }
+
+  function syncActiveState(pairKey) {
+    stageTabs.forEach((b) => {
+      const active = b.dataset.pair === pairKey;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    processBtns.forEach((b) => {
+      const active = b.dataset.pair === pairKey;
+      const item = b.closest('.process-item');
+      if (item) item.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+      const cue = b.querySelector('.process-cue');
+      if (cue) cue.textContent = active ? '当前对比' : '点击对比';
+    });
+  }
+
+  function selectPair(pairKey, targetSplit = 50, animateSplit = false) {
+    const cfg = pairs[pairKey];
+    if (!cfg) return;
+    syncActiveState(pairKey);
+    imgTop.src = cfg.top;
+    imgBase.src = cfg.base;
+    lblL.textContent = cfg.l;
+    lblR.textContent = cfg.r;
+    if (animateSplit) {
+      animateSplitTo(targetSplit);
+    } else {
+      cancelSplitAnim();
+      range.value = String(targetSplit);
+      setPct(targetSplit);
+    }
+  }
+
+  range.addEventListener('input', () => {
+    cancelSplitAnim();
+    setPct(Number(range.value));
+  });
   range.addEventListener('focus', () => frame.classList.add('is-focused'));
   range.addEventListener('blur', () => frame.classList.remove('is-focused'));
 
-  document.querySelectorAll('.stage-tab[data-pair]').forEach((btn) => {
+  stageTabs.forEach((btn) => {
+    btn.addEventListener('click', () => selectPair(btn.dataset.pair, 50, false));
+  });
+  processBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.stage-tab[data-pair]').forEach((b) => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const cfg = pairs[btn.dataset.pair];
-      imgTop.src = cfg.top;
-      imgBase.src = cfg.base;
-      lblL.textContent = cfg.l;
-      lblR.textContent = cfg.r;
-      range.value = 50;
-      setPct(50);
+      const targetSplit = Number(btn.dataset.split);
+      selectPair(btn.dataset.pair, Number.isFinite(targetSplit) ? targetSplit : 50, true);
     });
   });
+
+  syncActiveState('art-ai');
 }
 
 /* =========================================================
